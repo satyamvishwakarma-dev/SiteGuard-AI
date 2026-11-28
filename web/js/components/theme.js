@@ -4,11 +4,25 @@
 
   SG.components.Theme = {
     init: function () {
+      this.apply(this.current(), false);
       this.syncIcon();
     },
 
     current: function () {
-      return document.documentElement.dataset.theme || 'dark';
+      return document.documentElement.classList.contains('light') ? 'light' : 'dark';
+    },
+
+    apply: function (theme, notify) {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.documentElement.classList.toggle('light', theme === 'light');
+      this.syncIcon();
+      if (notify !== false) {
+        SG.components.Toast.show(
+          theme === 'light' ? 'Light mode enabled' : 'Dark mode enabled',
+          'Theme preference saved on this device.',
+          'info'
+        );
+      }
     },
 
     syncIcon: function () {
@@ -18,10 +32,8 @@
 
     toggle: function () {
       var next = this.current() === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
+      this.apply(next, true);
       localStorage.setItem('siteguard-theme', next);
-      this.syncIcon();
-      SG.components.Toast.show(next === 'light' ? 'Light mode enabled' : 'Dark mode enabled', 'Theme preference saved on this device.', 'info');
     }
   };
 })();

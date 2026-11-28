@@ -54,7 +54,9 @@
   function syncCctvToggle(enabled, notify) {
     state.cctvEnabled = enabled;
     document.querySelectorAll('.cctv-sync-toggle').forEach(function (input) { input.checked = enabled; });
-    SG.dom.setText('cctvStatusLabel', enabled ? 'Active • 4 Cameras Streaming' : 'Paused • Streams Standby');
+    SG.dom.setText('cctvStatusLabel', enabled ? 'Active • 4 cameras' : 'Paused');
+    var cctvLabel = SG.dom.get('cctvStatusLabel');
+    if (cctvLabel) cctvLabel.className = enabled ? 'text-safe' : 'text-warning';
     if (notify !== false) {
       SG.components.Toast.show(
         enabled ? 'CCTV Feeds Active' : 'CCTV Feeds Paused',
@@ -70,7 +72,9 @@
     document.querySelectorAll('.nv-overlay').forEach(function (overlay) {
       SG.dom.toggle(overlay, 'is-hidden', !state.nightMode);
     });
-    SG.dom.setText('nightStatusLabel', state.nightMode ? 'Green Night-Vision Active' : 'Standard RGB Daylight');
+    SG.dom.setText('nightStatusLabel', state.nightMode ? 'Night vision on' : 'Daylight mode');
+    var nvLabel = SG.dom.get('nightStatusLabel');
+    if (nvLabel) nvLabel.className = state.nightMode ? 'text-safe' : '';
     if (notify !== false) {
       SG.components.Toast.show(
         state.nightMode ? 'Night vision enabled' : 'Daylight mode restored',
@@ -101,9 +105,10 @@
         ? 'btn btn-danger'
         : 'btn btn-danger-outline';
     }
-    SG.dom.setText('evacuateTopBtnText', state.evacuationMode ? 'EVACUATION ACTIVE' : 'Site Evacuation / Muster');
+    SG.dom.setText('evacuateTopBtnText', state.evacuationMode ? 'Evacuation active' : 'Evacuation / muster');
 
     if (state.evacuationMode) switchTab('overview');
+    renderScreen('overview');
     SG.components.Toast.show(
       state.evacuationMode ? 'Site evacuation initiated' : 'Evacuation stand down',
       state.evacuationMode ? 'Workers are routing to Assembly Points A & B.' : 'Normal monitoring resumed.',
@@ -120,8 +125,12 @@
       Bengali: 'Sotorkobarta 42. 15 meter uchchotay safety harness chara kaj korben na. Ekhuni lifeline lagan.'
     };
 
+    var eqHtml = '<span class="eq"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>';
+
     document.querySelectorAll('[data-action="voice-alert"]').forEach(function (button) {
-      if (button.dataset.alertId === String(alertId)) button.textContent = 'Broadcasting (' + language + ')...';
+      if (button.dataset.alertId === String(alertId)) {
+        button.innerHTML = '<span class="voice-label">Broadcasting (' + SG.util.escapeHtml(language) + ')...</span> ' + eqHtml;
+      }
     });
 
     if ('speechSynthesis' in window) {
@@ -134,7 +143,7 @@
     SG.components.Toast.show('Regional PA broadcast (' + language + ')', 'Voice warning sent to site speakers.', 'danger');
     setTimeout(function () {
       document.querySelectorAll('[data-action="voice-alert"]').forEach(function (button) {
-        if (button.dataset.alertId === String(alertId)) button.textContent = 'Broadcast Voice Alert';
+        if (button.dataset.alertId === String(alertId)) button.innerHTML = '<span class="voice-label">Broadcast voice alert</span>';
       });
     }, 3000);
   }
@@ -251,11 +260,12 @@
   }
 
   function startTicker() {
-    var index = 0;
-    setInterval(function () {
-      SG.dom.setText('liveLogStream', '[' + SG.util.shortTime() + '] ' + SG.data.tickerMessages[index % SG.data.tickerMessages.length]);
-      index += 1;
-    }, 4000);
+    function setLine() {
+      var feeds = state.cctvEnabled ? 'All feeds streaming' : 'Feeds paused';
+      SG.dom.setText('liveLogStream', '142 workers on site • ' + feeds + ' • ' + SG.util.shortTime() + ' IST');
+    }
+    setLine();
+    setInterval(setLine, 60000);
   }
 
   function bindEvents() {
@@ -299,7 +309,7 @@
       else if (action === 'log-note') submitVoiceNote();
       else if (action === 'dispatch-emergency') {
         control.textContent = 'Emergency Team Dispatched ✓';
-        control.className = 'btn btn-safe btn-sm';
+        control.className = 'btn btn-success btn-sm';
         SG.components.Toast.show('Emergency team en route', 'Site medic dispatched to Sector 3.', 'danger');
       }
     });
@@ -360,8 +370,7 @@
       renderScreen('overview');
       renderScreen('alerts');
       renderScreen('analytics');
-      SG.components.Toast.show('New ' + alert.severity + ' alert', 'Alert #' + alert.id + ': ' + alert.title, alert.severity === 'danger' ? 'danger' : 'warn');
-    }, 5000);
+    }, 15000);
 
     requestAnimationFrame(animate);
   }

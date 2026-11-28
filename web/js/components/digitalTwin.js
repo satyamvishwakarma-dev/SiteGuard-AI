@@ -47,7 +47,7 @@
       // Grid
       ctx.strokeStyle = cssVar('--map-grid');
       ctx.lineWidth = 1;
-      var step = 32 * dpr;
+      var step = 48 * dpr;
       for (var gx = 0; gx < w; gx += step) {
         ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
       }
@@ -64,7 +64,7 @@
         ctx.fillRect(zone.x * w, zone.y * h, zone.w * w, zone.h * h);
         ctx.strokeRect(zone.x * w, zone.y * h, zone.w * w, zone.h * h);
         ctx.fillStyle = highlighted ? cssVar('--warning') : cssVar('--map-text');
-        ctx.font = 'bold ' + (10 * dpr) + 'px "JetBrains Mono", monospace';
+        ctx.font = '600 ' + (10 * dpr) + 'px "JetBrains Mono", monospace';
         ctx.fillText(zone.name, zone.x * w + 10 * dpr, zone.y * h + 18 * dpr);
       });
 
@@ -82,8 +82,8 @@
         permits.forEach(function (p) {
           ctx.fillRect(p.x * w, p.y * h, p.w * w, p.h * h);
           ctx.strokeRect(p.x * w, p.y * h, p.w * w, p.h * h);
-          ctx.fillStyle = cssVar('--teal');
-          ctx.font = 'bold ' + (8 * dpr) + 'px "JetBrains Mono", monospace';
+          ctx.fillStyle = cssVar('--primary');
+          ctx.font = '500 ' + (8 * dpr) + 'px "JetBrains Mono", monospace';
           ctx.fillText(p.label, p.x * w + 6 * dpr, p.y * h + 13 * dpr);
         });
         ctx.restore();
@@ -109,7 +109,7 @@
       }
 
       // Hazard rings
-      var pulse = reduced ? 0 : Math.sin(t * 0.004) * 0.007;
+      var pulse = 0;
       var anyHighRisk = false;
       SG.data.hazardZones.forEach(function (hz) {
         var hx = hz.x * w, hy = hz.y * h;
@@ -127,7 +127,7 @@
         ctx.restore();
 
         ctx.fillStyle = color;
-        ctx.font = 'bold ' + (9 * dpr) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + (9 * dpr) + 'px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(hz.label, hx, hy + radius + 12 * dpr);
         ctx.textAlign = 'left';
@@ -161,15 +161,15 @@
           ctx.lineWidth = 2.5 * dpr;
           ctx.beginPath(); ctx.moveTo(-mw * 0.4, 0); ctx.lineTo(mw * 1.4, 0); ctx.stroke();
         }
-        ctx.fillStyle = '#64748b';
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 1.2 * dpr;
+        ctx.fillStyle = cssVar('--muted');
+        ctx.strokeStyle = cssVar('--text-soft');
+        ctx.lineWidth = 1 * dpr;
         ctx.fillRect(-mw / 2, -mh / 2, mw, mh);
         ctx.strokeRect(-mw / 2, -mh / 2, mw, mh);
         ctx.restore();
 
         ctx.fillStyle = cssVar('--text-soft');
-        ctx.font = '600 ' + (8.5 * dpr) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + (8.5 * dpr) + 'px "JetBrains Mono", monospace';
         ctx.fillText(machine.id, mx - mw / 2, my - mh / 2 - 5 * dpr);
       });
 
@@ -194,17 +194,17 @@
           }
         }
 
-        if (!reduced && state.frameCount % 3 === 0) {
+        if (!reduced && state.frameCount % 4 === 0) {
           worker.trail.push({ x: worker.x, y: worker.y });
-          if (worker.trail.length > 16) worker.trail.shift();
+          if (worker.trail.length > 8) worker.trail.shift();
         }
 
         for (var i = 1; i < worker.trail.length; i++) {
           var a = worker.trail[i - 1], b = worker.trail[i];
-          var alpha = (i / worker.trail.length) * 0.55;
+          var alpha = (i / worker.trail.length) * 0.3;
           ctx.strokeStyle = worker.role === 'supervisor'
-            ? 'rgba(56,189,248,' + alpha + ')' : 'rgba(16,185,129,' + alpha + ')';
-          ctx.lineWidth = 2 * dpr;
+            ? 'rgba(127,178,209,' + alpha + ')' : 'rgba(111,191,148,' + alpha + ')';
+          ctx.lineWidth = 1.5 * dpr;
           ctx.beginPath(); ctx.moveTo(a.x * w, a.y * h); ctx.lineTo(b.x * w, b.y * h); ctx.stroke();
         }
 
@@ -215,34 +215,21 @@
 
         var wx = worker.x * w, wy = worker.y * h;
         ctx.beginPath();
-        ctx.arc(wx, wy, 4.2 * dpr, 0, Math.PI * 2);
-        ctx.fillStyle = nearHazard ? cssVar('--danger') : worker.color;
+        ctx.arc(wx, wy, 3.6 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = nearHazard
+          ? cssVar('--danger')
+          : (worker.role === 'supervisor' ? cssVar('--primary') : cssVar('--safe'));
         ctx.fill();
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 1.2 * dpr;
+        ctx.strokeStyle = cssVar('--surface');
+        ctx.lineWidth = 1 * dpr;
         ctx.stroke();
 
-        if ((index === 0 || index === 3) && !state.evacuationMode) {
-          var label = nearHazard ? 'Near-Miss Risk: High' : 'Near-Miss Risk: Low';
-          var pillW = 124 * dpr, pillH = 18 * dpr;
-          var px = Math.min(Math.max(wx + 8 * dpr, 8 * dpr), w - pillW - 8 * dpr);
-          var py = Math.max(wy - 24 * dpr, 8 * dpr);
-          roundRect(ctx, px, py, pillW, pillH, 5 * dpr);
-          ctx.fillStyle = nearHazard ? 'rgba(127,29,29,0.92)' : 'rgba(15,23,42,0.92)';
-          ctx.fill();
-          ctx.strokeStyle = nearHazard ? cssVar('--danger') : cssVar('--teal');
-          ctx.lineWidth = 1.2 * dpr;
-          ctx.stroke();
-          ctx.fillStyle = nearHazard ? '#fecaca' : '#5eead4';
-          ctx.font = 'bold ' + (8.5 * dpr) + 'px "JetBrains Mono", monospace';
-          ctx.fillText(label, px + 7 * dpr, py + 12 * dpr);
-        }
       });
 
       // Live badges
       var badge = SG.dom.get('globalRiskBadge');
       if (badge) badge.className = 'risk-badge risk-badge--' + (anyHighRisk ? 'danger' : 'safe');
-      SG.dom.setText('globalRiskText', 'Near-Miss Risk: ' + (anyHighRisk ? 'HIGH' : 'LOW'));
+      SG.dom.setText('globalRiskText', 'Near-miss risk: ' + (anyHighRisk ? 'high' : 'low'));
 
       if (state.evacuationMode) {
         SG.dom.setText('musterCounterText', Math.min(134 + Math.floor(state.musteredExtra || 0), 142) + ' / 142');

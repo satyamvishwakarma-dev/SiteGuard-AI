@@ -7,7 +7,8 @@
       var esc = SG.util.escapeHtml;
       var color = SG.dom.toneColor(metric.tone);
       return '<article class="metric-card">' +
-        '<div class="metric-top"><span>' + esc(metric.label) + '</span><span style="color:' + color + '">' + esc(metric.value) + '</span></div>' +
+        '<div class="metric-top"><span>' + esc(metric.label) + '</span></div>' +
+        '<div class="metric-value" style="color:' + color + '">' + esc(metric.value) + '</div>' +
         '<div class="meter"><i style="width:' + metric.width + '%;background:' + color + '"></i></div>' +
         '<p>' + esc(metric.note) + '</p>' +
       '</article>';

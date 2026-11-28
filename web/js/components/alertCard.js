@@ -16,13 +16,17 @@
           '<span class="pill pill--' + tone + '">' + esc(alert.badge || alert.type) + '</span>' +
           '<span class="mono">' + esc(alert.time) + '</span>' +
         '</div>' +
-        '<h3>Alert #' + esc(alert.id) + ': ' + esc(alert.title) + '</h3>' +
+        '<h3><span class="alert-id">Alert #' + esc(alert.id) + ':</span> ' + esc(alert.title) + '</h3>' +
         '<p>' + esc(alert.detail) + '</p>' +
-        '<div class="alert-rule"><b>' + esc(rule.id) + ':</b> ' + esc(rule.text) + '</div>' +
+        '<details class="alert-rule"><summary>Why this rule?</summary>' +
+          '<p><b>' + esc(rule.id) + '</b> — ' + esc(rule.text) + '</p>' +
+        '</details>' +
         '<div class="alert-actions">' +
-          '<button class="btn btn-danger btn-sm" data-action="voice-alert" data-alert-id="' + esc(alert.id) + '" type="button">Broadcast Voice Alert</button>' +
+          '<button class="btn btn-ghost btn-sm" data-action="voice-alert" data-alert-id="' + esc(alert.id) + '" type="button">' +
+            '<span class="voice-label">Broadcast voice alert</span>' +
+          '</button>' +
           '<button class="btn btn-ghost btn-sm' + (ack ? ' is-active' : '') + '" data-action="ack-alert" data-alert-id="' + esc(alert.id) + '" type="button">' +
-            (ack ? 'Acknowledged ✓' : 'Acknowledge') +
+            (ack ? 'Acknowledged' : 'Acknowledge') +
           '</button>' +
         '</div>' +
       '</article>';

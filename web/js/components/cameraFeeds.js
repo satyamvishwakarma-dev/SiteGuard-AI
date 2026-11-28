@@ -33,21 +33,23 @@
     ctx.save();
     ctx.translate(cx, cy);
     if (fallen) ctx.rotate(Math.PI / 2.1);
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = '#3a424d';
     ctx.fillRect(-7 * scale * dpr, 8 * scale * dpr, 5 * scale * dpr, 18 * scale * dpr);
     ctx.fillRect(2 * scale * dpr, 8 * scale * dpr, 5 * scale * dpr, 18 * scale * dpr);
-    ctx.fillStyle = '#eab308';
+    ctx.fillStyle = '#c9a227';
     ctx.fillRect(-9 * scale * dpr, -10 * scale * dpr, 18 * scale * dpr, 19 * scale * dpr);
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = '#d5d9de';
     ctx.beginPath(); ctx.arc(0, -16 * scale * dpr, 5.5 * scale * dpr, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#e8e8e6';
     ctx.beginPath(); ctx.arc(0, -18 * scale * dpr, 6.2 * scale * dpr, Math.PI, 0); ctx.fill();
     ctx.restore();
   }
 
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   SG.components.CameraFeeds = {
     draw: function (state, time) {
-      var t = time || 0;
+      var t = reduced ? 0 : (time || 0);
       (state.cameras || []).forEach(function (camera, index) {
         var canvas = SG.dom.get(camera.canvas);
         if (!canvas || !canvas.isConnected) return;
@@ -68,39 +70,38 @@
         }
 
         if (index === 0) {
-          ctx.fillStyle = '#0c1526'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#162238'; ctx.fillRect(0, h * 0.65, w, h * 0.35);
-          var shift = Math.sin(t * 0.0015) * 18 * dpr;
+          ctx.fillStyle = '#0e1218'; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#161d27'; ctx.fillRect(0, h * 0.65, w, h * 0.35);
+          var shift = Math.sin(t * 0.0008) * 14 * dpr;
           var x1 = w * 0.38 + shift, y1 = h * 0.62;
           var x2 = w * 0.64 - shift * 0.7, y2 = h * 0.64;
           drawWorker(ctx, x1, y1, 1.15, dpr, false);
           drawWorker(ctx, x2, y2, 1.05, dpr, false);
-          drawBox(ctx, x1 - 16 * dpr, y1 - 30 * dpr, 32 * dpr, 16 * dpr, '#10b981', 'HELMET OK', dpr);
-          drawBox(ctx, x1 - 16 * dpr, y1 - 12 * dpr, 32 * dpr, 28 * dpr, '#10b981', 'VEST OK', dpr);
-          drawBox(ctx, x2 - 16 * dpr, y2 - 28 * dpr, 32 * dpr, 56 * dpr, '#10b981', 'PPE VERIFIED', dpr);
+          drawBox(ctx, x1 - 16 * dpr, y1 - 30 * dpr, 32 * dpr, 16 * dpr, '#6fbf94', 'HELMET OK', dpr);
+          drawBox(ctx, x1 - 16 * dpr, y1 - 12 * dpr, 32 * dpr, 28 * dpr, '#6fbf94', 'VEST OK', dpr);
+          drawBox(ctx, x2 - 16 * dpr, y2 - 28 * dpr, 32 * dpr, 56 * dpr, '#6fbf94', 'PPE VERIFIED', dpr);
         } else if (index === 1) {
-          ctx.fillStyle = '#0b1322'; ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = '#334155'; ctx.lineWidth = 2 * dpr;
+          ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#2a313b'; ctx.lineWidth = 2 * dpr;
           for (var sx = w * 0.2; sx <= w * 0.8; sx += w * 0.15) {
             ctx.beginPath(); ctx.moveTo(sx, h * 0.18); ctx.lineTo(sx, h * 0.92); ctx.stroke();
           }
-          ctx.fillStyle = '#475569'; ctx.fillRect(w * 0.22, h * 0.46, w * 0.56, 6 * dpr);
-          var wx = w * 0.48 + Math.sin(t * 0.002) * 14 * dpr, wy = h * 0.35;
+          ctx.fillStyle = '#3a424d'; ctx.fillRect(w * 0.22, h * 0.46, w * 0.56, 6 * dpr);
+          var wx = w * 0.48 + Math.sin(t * 0.001) * 10 * dpr, wy = h * 0.35;
           drawWorker(ctx, wx, wy, 1, dpr, false);
-          drawBox(ctx, wx - 24 * dpr, wy - 28 * dpr, 48 * dpr, 58 * dpr, '#f59e0b', 'HEIGHT 15.2m • NO HARNESS', dpr);
+          drawBox(ctx, wx - 24 * dpr, wy - 28 * dpr, 48 * dpr, 58 * dpr, '#d6a45a', 'HEIGHT 15.2m • NO HARNESS', dpr);
         } else if (index === 2) {
-          ctx.fillStyle = '#110c14'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#1e1b29'; ctx.fillRect(0, h * 0.58, w, h * 0.42);
+          ctx.fillStyle = '#120f13'; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#1c1a24'; ctx.fillRect(0, h * 0.58, w, h * 0.42);
           var fx = w * 0.48, fy = h * 0.68;
           drawWorker(ctx, fx, fy, 1.15, dpr, true);
-          var flash = Math.sin(t * 0.01) > 0 ? '#ef4444' : '#f87171';
-          drawBox(ctx, fx - 36 * dpr, fy - 18 * dpr, 72 * dpr, 34 * dpr, flash, 'MAN-DOWN: Sector 3', dpr);
+          drawBox(ctx, fx - 36 * dpr, fy - 18 * dpr, 72 * dpr, 34 * dpr, '#c05252', 'MAN-DOWN: Sector 3', dpr);
         } else {
-          ctx.fillStyle = '#0b1424'; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = '#152036'; ctx.fillRect(0, h * 0.62, w, h * 0.38);
-          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3 * dpr;
+          ctx.fillStyle = '#0d1219'; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#161d27'; ctx.fillRect(0, h * 0.62, w, h * 0.38);
+          ctx.strokeStyle = '#4b545f'; ctx.lineWidth = 3 * dpr;
           ctx.beginPath(); ctx.moveTo(w * 0.15, h * 0.62); ctx.lineTo(w * 0.55, h * 0.24); ctx.lineTo(w * 0.85, h * 0.24); ctx.stroke();
-          drawBox(ctx, w * 0.44, h * 0.5, w * 0.38, h * 0.3, '#f59e0b', 'AREA C TRENCH GUARD', dpr);
+          drawBox(ctx, w * 0.44, h * 0.5, w * 0.38, h * 0.3, '#d6a45a', 'AREA C TRENCH GUARD', dpr);
         }
       });
     }

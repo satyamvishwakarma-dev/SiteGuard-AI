@@ -7,7 +7,7 @@
 
     SG.dom.setHTML('trendBars', SG.data.trend.map(function (item) {
       var height = Math.round((item.value / 12) * 110);
-      var cls = item.value >= 10 ? ' bar-col--warning' : item.day === 'Today' ? ' bar-col--safe' : '';
+      var cls = item.day === 'Today' ? ' bar-col--today' : '';
       return '<div class="bar-col' + cls + '">' +
         '<span class="bar-value">' + item.value + '</span>' +
         '<div class="bar" style="height:' + height + 'px"></div>' +
