@@ -10,13 +10,12 @@ This project was built for a hackathon and is intended for demonstration and exp
 
 | | |
 |---|---|
-| Hackathon / event | _Add event name_ |
-| Track / challenge | _Add track or challenge_ |
+| Hackathon / event | 13th Protocol |
+| Track / challenge | AI |
 | Project | SiteGuard AI |
 | Team | Team Shadow Apex |
-| Demo date | _Add date_ |
-| Demo link | _Add link, if available_ |
-| Repository | _Add repository or project link, if needed_ |
+| Demo date | 29th December 2026 |
+| Repository | https://github.com/satyamvishwakarma-dev/SiteGuard-AI |
 
 ### Team members
 
@@ -101,6 +100,4 @@ start_demo.ps1 PowerShell launcher
 ## Credits and project notes
 
 - **Team:** Team Shadow Apex
-- **Built at:** _Add hackathon / event_
-- **Acknowledgements:** _Add mentors, organizers, datasets, or other credits_
-- **License:** _Add license information_
+- **Built at:** 13th Protocol
