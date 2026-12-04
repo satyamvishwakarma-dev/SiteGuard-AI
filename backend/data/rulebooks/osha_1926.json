@@ -1,0 +1,70 @@
+[
+  {
+    "id": "OSHA-1926-501-FALL",
+    "code": "OSHA 29 CFR 1926.501(b)(1)",
+    "title": "Duty to Have Fall Protection (6 ft / 1.8m Threshold)",
+    "hazard_types": [
+      "work_at_height",
+      "harness_missing",
+      "man_down"
+    ],
+    "summary": "Each employee on a walking/working surface with an unprotected side or edge 6 feet (1.8m) or more above a lower level shall be protected by guardrail systems, safety net systems, or personal fall arrest systems.",
+    "action": "Enforce 100% tie-off with full-body harness and inspect anchor point immediately."
+  },
+  {
+    "id": "OSHA-1926-100-HEAD",
+    "code": "OSHA 29 CFR 1926.100(a)",
+    "title": "Head Protection (Hardhats in Overhead Hazard Zones)",
+    "hazard_types": [
+      "ppe_violation",
+      "helmet_missing"
+    ],
+    "summary": "Employees working in areas where there is a possible danger of head injury from impact, or from falling or flying objects, or from electrical shock and burns, shall be protected by protective helmets.",
+    "action": "Require ANSI/IS-rated hardhats before entering active construction bays."
+  },
+  {
+    "id": "OSHA-1926-602-EARTHMOVING",
+    "code": "OSHA 29 CFR 1926.602 & 1926.1424",
+    "title": "Heavy Machinery Swing Radius & Struck-By Prevention",
+    "hazard_types": [
+      "near_miss",
+      "machinery_proximity",
+      "crane_breach"
+    ],
+    "summary": "Accessible areas within the swing radius of the rear of the rotating superstructure of cranes and excavators must be barricaded to prevent employees from being struck or crushed.",
+    "action": "Suspend crane/excavator rotation until worker clears the 15m/30m swing radius."
+  },
+  {
+    "id": "OSHA-1926-150-FIRE",
+    "code": "OSHA 29 CFR 1926.150(c)",
+    "title": "Portable Firefighting Equipment & Smoke Response",
+    "hazard_types": [
+      "fire_smoke",
+      "fire_risk"
+    ],
+    "summary": "A fire extinguisher rated not less than 2A shall be provided for each 3,000 square feet of protected building area, and travel distance shall not exceed 100 feet.",
+    "action": "Verify fire watch, extinguish incipient smoke source if safe, or initiate muster evacuation."
+  },
+  {
+    "id": "OSHA-1926-403-ELECTRICAL",
+    "code": "OSHA 29 CFR 1926.403(i) & 1926.404(b)",
+    "title": "Guarding of Live Electrical Parts & GFCI Protection",
+    "hazard_types": [
+      "electrical_arc",
+      "electrical_hazard"
+    ],
+    "summary": "Live parts of electric equipment operating at 50 volts or more shall be guarded against accidental contact; all 120V/230V temporary receptacles require GFCI/ELCB protection.",
+    "action": "De-energize circuit using Lockout/Tagout (LOTO) and repair damaged insulation."
+  },
+  {
+    "id": "OSHA-1926-51-HEAT",
+    "code": "OSHA 29 CFR 1926.51(a) & General Duty Clause 5(a)(1)",
+    "title": "Potable Water & Heat Illness Prevention",
+    "hazard_types": [
+      "fatigue_heat",
+      "heat_stress"
+    ],
+    "summary": "An adequate supply of potable water shall be provided in all places of employment, with rest-water-shade cycles enforced during high heat index conditions.",
+    "action": "Issue team hydration nudge and schedule 10-minute shaded recovery break."
+  }
+]

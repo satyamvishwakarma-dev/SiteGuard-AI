@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SiteGuard AI — camera-based construction site safety command center" />
+  <title>SiteGuard AI — Site Safety Command Center</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 4l-7 3.5v5c0 4.1 2.8 7.9 7 9 4.2-1.1 7-4.9 7-9v-5L12 4z' fill='none' stroke='white' stroke-width='1.8'/%3E%3Cpath d='M9 12l2 2 4-4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('siteguard-theme');
+      var theme = saved || 'light';
+      document.documentElement.className = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/print.css" />
+
+  <style>
+    .tab-panel { animation: fadeSlideIn 0.18s ease-out; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>SiteGuard <em>AI</em></strong>
+            <small>Site safety command</small>
+          </span>
+        </div>
+
+        <div class="header-divider" aria-hidden="true"></div>
+
+        <label class="site-select">
+          <span class="sr-only">Active site</span>
+          <select id="siteSelector">
+            <option value="Site Alpha-04 • Greater Noida">Site Alpha-04 • Greater Noida</option>
+            <option value="Site Beta-02 • Noida Sec-62">Site Beta-02 • Noida Sec-62</option>
+            <option value="Metro Depot • Phase-II">Metro Depot • Phase-II</option>
+          </select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 9l-7 7-7-7" /></svg>
+        </label>
+      </div>
+
+      <div class="header-actions">
+        <span id="liveIstClock" class="mono clock">--:--:-- IST</span>
+
+        <div class="voice-guide-control" aria-label="Spoken navigation help">
+          <label class="sr-only" for="voiceGuideLanguage">Spoken help language</label>
+          <select id="voiceGuideLanguage" class="voice-language-select" aria-label="Spoken help language">
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+          </select>
+          <button id="voiceGuideToggle" class="voice-guide-btn" data-action="toggle-voice-guide" type="button" aria-pressed="false" title="Hear simple instructions for this screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7m3-10a9 9 0 010 13"/></svg>
+            <span id="voiceGuideToggleLabel">सुनें / Listen</span>
+          </button>
+        </div>
+
+        <span id="backendStatusPill" class="status-pill"><span class="status-dot"></span>Systems online</span>
+
+        <button id="evacuateTopBtn" class="btn btn-danger-outline" data-action="toggle-evac" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 14a8 8 0 0116 0v2H4z"/><path d="M12 3v3M5.6 6.6l2.1 2.1m8.6 0l2.1-2.1M12 11v2"/><path d="M3 19h18"/></svg>
+          <span id="evacuateTopBtnText">Evacuation / muster</span>
+        </button>
+
+        <button class="btn btn-primary" data-action="open-pdf" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          <span class="hide-sm">Daily report</span><span class="show-sm">PDF</span>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" data-action="toggle-theme" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.34 6.34l1.41 1.41" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal 5-tab navigation -->
+    <nav class="tab-nav" id="tabNav" aria-label="Dashboard sections">
+      <button class="tab-btn is-active" id="tabBtn-overview" data-tab="overview" type="button" aria-label="Home — मुख्य पृष्ठ" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+        <span class="tab-label"><strong>Home</strong><small>घर</small></span>
+      </button>
+      <button class="tab-btn" id="tabBtn-cameras" data-tab="cameras" type="button" aria-label="Cameras — कैमरे" title="Cameras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+        <span class="tab-label"><strong>Cameras</strong><small>कैमरे</small></span>
+      </button>
+      <button class="tab-btn" id="tabBtn-alerts" data-tab="alerts" type="button" aria-label="Alerts — चेतावनी" title="Alerts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+        <span class="tab-label"><strong>Alerts</strong><small>चेतावनी</small></span>
+        <span id="alertsBadgeCount" class="tab-count">3</span>
+      </button>
+      <button class="tab-btn" id="tabBtn-permits" data-tab="permits" type="button" aria-label="Work permits — काम की अनुमति" title="Work permits">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        <span class="tab-label"><strong>Permits</strong><small>काम की अनुमति</small></span>
+        <span id="permitsBadgeCount" class="tab-count">3</span>
+      </button>
+      <button class="tab-btn" id="tabBtn-analytics" data-tab="analytics" type="button" aria-label="Reports — रिपोर्ट" title="Reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+        <span class="tab-label"><strong>Reports</strong><small>रिपोर्ट</small></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN TABBED WORKSPACE ==================== -->
+  <main class="workspace">
+
+    <!-- ---------- TAB 1: OVERVIEW ---------- -->
+    <section id="panel-overview" class="tab-panel" data-panel="overview">
+
+      <div id="evacuationBanner" class="banner banner-evac is-hidden">
+        <div class="banner-copy">
+          <span class="sos-mark">SOS</span>
+          <div>
+            <strong>Site evacuation &amp; muster protocol active</strong>
+            <p>All personnel routing to Assembly Points A &amp; B. Live headcount tracking engaged.</p>
+          </div>
+        </div>
+        <div class="banner-actions">
+          <span class="muster-pill">Mustered: <strong id="musterCounterText">134 / 142</strong> safe</span>
+          <button class="btn btn-ghost" data-action="toggle-evac" type="button">Stand down</button>
+        </div>
+      </div>
+
+      <div id="standardAlertBanner" class="banner banner-alert">
+        <div class="banner-copy">
+          <span class="alert-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01M3.34 16c-.77-1.333.192-3 1.732-3h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+          </span>
+          <div>
+            <strong id="priorityAlertTitle">Active priority alert</strong>
+            <p id="priorityAlertDetail">Inspect live cameras or statutory rules.</p>
+          </div>
+        </div>
+        <div class="banner-actions">
+          <button class="btn btn-primary btn-sm" data-action="inspect-camera" type="button">Inspect camera</button>
+          <button class="btn btn-ghost btn-sm" data-action="view-rules" type="button">View rules</button>
+        </div>
+      </div>
+
+      <section class="overview-camera-section" aria-labelledby="overviewCameraHeading">
+        <div class="overview-section-head">
+          <div>
+            <h2 id="overviewCameraHeading">All camera activity</h2>
+            <p>Choose any feed to open a larger view. Red means urgent attention.</p>
+          </div>
+          <span class="pill pill--safe" id="overviewCameraSummary">4 cameras</span>
+        </div>
+        <div id="overviewCameraGrid" class="camera-grid overview-camera-grid"></div>
+      </section>
+
+      <div class="overview-grid">
+        <!-- 8 Cols: Live Digital Twin Map -->
+        <article class="card map-card">
+          <div class="card-head">
+            <div>
+              <h2 id="siteViewTitle">Site map</h2>
+              <p id="siteViewDescription">Live positions, machinery and hazard zones</p>
+            </div>
+            <div id="globalRiskBadge" class="risk-badge risk-badge--danger">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="globalRiskText">Near-miss risk: high</span>
+            </div>
+          </div>
+
+          <div class="map-toolbar" id="siteMapToolbar">
+            <div class="map-options">
+              <label class="check"><input id="overlayPermitsToggle" type="checkbox" checked /><span>Permits</span></label>
+              <label class="check"><input id="overlayCraneToggle" type="checkbox" checked /><span>Crane radius</span></label>
+              <label class="check check--danger"><input id="overlayEvacToggle" type="checkbox" /><span>Evacuation</span></label>
+            </div>
+            <div class="map-legend">
+              <span><i class="legend-dot legend-dot--safe"></i>Worker</span>
+              <span><i class="legend-dot legend-dot--primary"></i>Supervisor</span>
+              <span><i class="legend-box legend-box--slate"></i>Machinery</span>
+              <span><i class="legend-dot legend-dot--hazard"></i>Hazard</span>
+            </div>
+          </div>
+
+          <div class="map-wrap map-wrap--tall" id="siteViewWrap">
+            <canvas id="digitalTwinCanvas" aria-label="Interactive site map"></canvas>
+            <button class="map-reset" id="siteMapReset" data-action="reset-map" type="button">Reset view</button>
+          </div>
+          <div class="form-actions" id="mapDemoActions" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <span class="mono" style="font-size:11px;color:var(--muted);">Zone 04 Crane 3 Radar (15m / 30m) • Live Demo Triggers:</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-danger-outline btn-sm" data-action="trigger-breach" type="button">Trigger Test Breach</button>
+              <button class="btn btn-ghost btn-sm" data-action="simulate-step-back" type="button">Simulate Safe Step-Back</button>
+              <button class="btn btn-primary btn-sm" data-action="send-hydration-nudge" type="button">Send Hydration Nudge</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 Cols: Status, Conditions, Note -->
+        <div class="side-stack">
+          <article class="card">
+            <div class="card-head card-head--compact">
+              <div><h3>Site status</h3><p>Team score and vision controls</p></div>
+            </div>
+            <div class="score-row">
+              <div class="score-ring">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="ring-track" /><circle cx="32" cy="32" r="26" class="ring-progress" /></svg>
+                <strong id="teamScoreValue">94%</strong>
+              </div>
+              <div>
+                <p class="score-copy">Team safety score: <strong class="text-safe" id="teamScoreInline">94%</strong></p>
+                <span class="pill pill--safe">Nudge rate 100%</span>
+              </div>
+            </div>
+            <div class="control-list">
+              <div class="control-row">
+                <div><strong>CCTV feeds</strong><small id="cctvStatusLabel" class="text-safe">Active • 4 cameras</small></div>
+                <label class="switch"><input class="cctv-sync-toggle" type="checkbox" checked aria-label="Toggle CCTV feeds" /><span></span></label>
+              </div>
+              <div class="control-row">
+                <div><strong>Night vision</strong><small id="nightStatusLabel">Daylight mode</small></div>
+                <label class="switch"><input class="night-sync-toggle" type="checkbox" aria-label="Toggle night vision" /><span></span></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head card-head--compact">
+              <div><h3>Conditions</h3><p>Live site sensors</p></div>
+            </div>
+            <div class="weather-row">
+              <div><span>Temp</span><b>34°C</b></div>
+              <div><span>Wind</span><b class="text-safe">18 km/h</b></div>
+              <div><span>Heat index</span><b class="text-warning">31°C</b></div>
+            </div>
+            <div class="condition-list">
+              <div class="condition-row condition-row--foot"><span>Air quality</span><b class="text-warning">88 AQI</b></div>
+            </div>
+          </article>
+
+          <article class="card note-card">
+            <div class="card-head card-head--compact">
+              <div><h3>Log a note</h3><p>Type or dictate an inspection note</p></div>
+              <button class="btn btn-ghost btn-sm" data-action="simulate-dictation" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+                <span id="micSimText">Dictate</span>
+              </button>
+            </div>
+            <div class="inline-form">
+              <input id="voiceNoteInput" type="text" placeholder="e.g., Guardrail inspected at Sector 2" aria-label="Inspection note" />
+              <button class="btn btn-primary" data-action="log-note" type="button">Log</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- TAB 2: CAMERAS ---------- -->
+    <section id="panel-cameras" class="tab-panel is-hidden" data-panel="cameras">
+      <article class="card camera-controls">
+        <div>
+          <h2>Live cameras</h2>
+          <p>Live processed camera and uploaded-video feeds</p>
+        </div>
+        <div class="control-inline">
+          <label class="toggle-chip">
+            <span>CCTV feeds</span>
+            <span class="switch"><input class="cctv-sync-toggle" type="checkbox" checked aria-label="Toggle CCTV feeds" /><span></span></span>
+          </label>
+          <label class="toggle-chip">
+            <span>Night vision</span>
+            <span class="switch"><input class="night-sync-toggle" type="checkbox" aria-label="Toggle night vision" /><span></span></span>
+          </label>
+        </div>
+      </article>
+      <article class="card video-upload">
+        <div class="video-upload-form">
+            <label class="btn btn-primary upload-button" for="videoUploadInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M5 14v5h14v-5"/></svg>
+              <span><strong>Choose a video</strong><small>वीडियो चुनें</small></span>
+            </label>
+          <input id="videoUploadInput" type="file" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm,video/x-m4v,.mp4,.mov,.avi,.mkv,.webm,.m4v" hidden />
+            <input id="videoZoneInput" class="video-zone-input" type="text" maxlength="80" placeholder="Site area (optional)" aria-label="Video site area" />
+            <span id="videoUploadStatus" role="status" aria-live="polite">Choose a video to start.</span>
+        </div>
+        <div class="upload-note"><span aria-hidden="true">⚠️</span><p>The camera can mark people, but it cannot confirm helmets or vests. A supervisor must check PPE.</p></div>
+        <details class="upload-details"><summary>Supported video files and size</summary><p>MP4, MOV, AVI, MKV, WebM, or M4V. Maximum file size: 500 MB.</p></details>
+      </article>
+      <div id="cameraGrid" class="camera-grid"></div>
+    </section>
+
+<!-- ---------- TAB 3: ALERTS ---------- -->
+    <section id="panel-alerts" class="tab-panel is-hidden" data-panel="alerts">
+      <article class="card" style="margin-bottom:16px;">
+        <div class="card-head card-head--compact">
+          <div>
+            <h3>Rule-Aware AI Assistant (RAG)</h3>
+            <p>Query BOCW Act, 1996 &amp; OSHA 1926 statutory compliance rules locally</p>
+          </div>
+          <span class="pill pill--safe">Local RAG • Zero API Keys</span>
+        </div>
+        <div class="inline-form">
+          <input id="ragQueryInput" type="text" placeholder="Ask e.g., What harness rule applies above 2m or inside a crane swing radius?" aria-label="Ask compliance question" />
+          <button class="btn btn-primary" data-action="ask-rag" type="button">Ask AI</button>
+        </div>
+        <div id="ragAnswerBox" class="is-hidden" style="margin-top:12px;padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;line-height:1.5;"></div>
+      </article>
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div><h2>Alerts</h2><p>Live violations with cited regulations</p></div>
+            <label class="select-inline">
+              <span class="sr-only">PA language</span>
+              <select id="paLanguageSelect">
+                <option>Hindi</option><option>English</option><option>Bhojpuri</option><option>Bengali</option>
+              </select>
+            </label>
+          </div>
+          <div id="ragAlertsList" class="stack"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div><h2>Field reports</h2><p>Hazard reports from Telegram and WhatsApp</p></div>
+            <button class="btn btn-ghost btn-sm" data-action="add-report" type="button">+ Log report</button>
+          </div>
+          <div id="crowdAlertsList" class="stack"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- TAB 4: PERMITS ---------- -->
+    <section id="panel-permits" class="tab-panel is-hidden" data-panel="permits">
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div><h2>Work permits</h2><p>Authorizations synced to the site map</p></div>
+            <button class="btn btn-primary btn-sm" data-action="toggle-permit-form" type="button">+ Issue permit</button>
+          </div>
+
+          <div id="newPermitForm" class="permit-form is-hidden">
+            <strong>New work permit</strong>
+            <div class="form-row">
+              <select id="ptwTypeInput" aria-label="Permit type"></select>
+              <select id="ptwZoneInput" aria-label="Permit zone"></select>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-ghost btn-sm" data-action="toggle-permit-form" type="button">Cancel</button>
+              <button class="btn btn-primary btn-sm" data-action="create-permit" type="button">Authorize &amp; sync map</button>
+            </div>
+          </div>
+
+          <div id="permitsListContainer" class="stack"></div>
+        </article>
+
+        <article class="card tbt-card">
+          <div class="card-head">
+            <div><h2>Toolbox talk</h2><p>Today's 5-minute crew briefing</p></div>
+            <button class="btn btn-ghost btn-sm" data-action="regenerate-tbt" type="button">Regenerate</button>
+          </div>
+          <div id="tbtContentBox" class="briefing"></div>
+          <div class="form-actions tbt-actions">
+            <button class="btn btn-ghost" data-action="copy-tbt" type="button">Copy text</button>
+            <button class="btn btn-primary" data-action="broadcast-tbt" type="button">Broadcast to crew leads</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- TAB 5: ANALYTICS ---------- -->
+    <section id="panel-analytics" class="tab-panel is-hidden" data-panel="analytics">
+      <article class="card">
+        <div class="card-head">
+          <div><h2>Team safety score <span class="text-safe">94%</span></h2><p>Anonymous collective metrics — no individual surveillance</p></div>
+          <button class="btn btn-ghost btn-sm" data-action="open-pdf" type="button">Daily report</button>
+        </div>
+        <div id="metricsGrid" class="metrics-grid"></div>
+      </article>
+
+      <div class="two-col analytics-charts">
+        <article class="card">
+          <div class="card-head">
+            <div><h3>Near-miss trend</h3><p>Last 7 days</p></div>
+            <span class="pill pill--safe">-38% vs last week</span>
+          </div>
+          <div id="trendBars" class="trend-bars"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Hotspot zones</h3><p>Where nudges cluster most</p></div></div>
+          <div id="hotspotList" class="hotspot-list"></div>
+          <p class="recommendation">Recommendation: add a physical jersey barrier along the Area C pedestrian walkway.</p>
+        </article>
+      </div>
+
+<article class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div><h3>Anonymous Team Leaderboard</h3><p>Collective safety scores &amp; LTI-free streaks (Zero-PII)</p></div>
+          <span class="pill pill--safe">Zero Individual Tracking</span>
+        </div>
+        <div class="table-wrap">
+          <table class="log-table">
+            <thead><tr><th>Rank</th><th>Team</th><th>Primary Zone</th><th>Safety Score</th><th>LTI-Free Streak</th></tr></thead>
+            <tbody id="leaderboardBody">
+              <tr><td><b>#1</b></td><td>Zone 04 Structural Crew</td><td>Zone 04 Crane 3</td><td><strong class="text-safe">96.4%</strong></td><td>18 days</td></tr>
+              <tr><td><b>#2</b></td><td>Sector 1 &amp; 2 Civil Squad</td><td>Sector 1</td><td><strong class="text-safe">94.0%</strong></td><td>14 days</td></tr>
+              <tr><td><b>#3</b></td><td>Sector 3 Excavation Team</td><td>Sector 3</td><td><strong class="text-safe">91.6%</strong></td><td>9 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><h3>Event log</h3><p>Fast Lane and Smart Lane telemetry</p></div>
+          <input id="logSearchInput" class="search-input" type="text" placeholder="Filter by zone, rule or event" aria-label="Filter logs" />
+        </div>
+        <div class="table-wrap">
+          <table class="log-table">
+            <thead><tr><th>Time</th><th>Lane</th><th>Zone</th><th>Event</th><th>Status</th></tr></thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER STATUS BAR ==================== -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="liveLogStream">142 workers on site • All feeds streaming</span>
+      <div class="footer-status">
+      <span>🔒 No faces saved · Safety system active</span>
+        <button data-action="open-pdf" type="button">Export PDF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOASTS ==================== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ==================== CAMERA FEED VIEWER ==================== -->
+  <div id="cameraViewer" class="camera-viewer is-hidden" role="dialog" aria-modal="true" aria-labelledby="cameraViewerTitle">
+    <button class="camera-viewer-backdrop" data-action="close-camera-viewer" type="button" aria-label="Close enlarged camera view"></button>
+    <section class="camera-viewer-panel">
+      <header class="camera-viewer-header">
+        <div class="camera-viewer-heading">
+          <strong id="cameraViewerTitle">Camera feed</strong>
+          <span id="cameraViewerStatus">Live feed</span>
+        </div>
+        <div class="camera-viewer-header-actions">
+          <span id="cameraViewerPosition" class="camera-viewer-position">1 / 4</span>
+          <button id="cameraViewerClose" class="camera-viewer-close" data-action="close-camera-viewer" type="button" aria-label="Minimize camera view" title="Minimize">×</button>
+        </div>
+      </header>
+      <div class="camera-viewer-stage">
+        <div class="camera-viewer-media" id="cameraViewerMedia">
+          <canvas id="cameraViewerCanvas" data-camera-feed-index="" aria-label="Enlarged live camera feed"></canvas>
+          <img id="cameraViewerImage" class="mjpeg-feed is-hidden" data-live-snapshot="true" data-feed-state="loading" data-snapshot-loading="false" alt="Enlarged processed live camera feed" />
+          <div id="cameraViewerPlaceholder" class="feed-placeholder is-hidden" role="status">Connecting to processed feed…</div>
+          <div id="cameraViewerAlert" class="camera-viewer-alert is-hidden" aria-live="polite"><span aria-hidden="true">🛑</span><strong>SAFETY ALERT</strong></div>
+        </div>
+        <button id="cameraViewerPrevious" class="camera-viewer-nav camera-viewer-nav--previous" data-action="camera-previous" type="button" aria-label="Previous camera" title="Previous camera">‹</button>
+        <button id="cameraViewerNext" class="camera-viewer-nav camera-viewer-nav--next" data-action="camera-next" type="button" aria-label="Next camera" title="Next camera">›</button>
+      </div>
+      <footer class="camera-viewer-footer">
+        <span id="cameraViewerDescription">Select another camera with the arrows.</span>
+        <span class="camera-viewer-key-help">Use ← / → to change cameras · Esc to minimize</span>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ==================== PDF REPORT MODAL ==================== -->
+  <div id="pdfReportModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="Daily safety report">
+    <div class="modal-panel">
+      <div class="modal-bar no-print">
+        <span>SiteGuard AI · Daily safety report</span>
+        <div class="modal-bar-actions">
+          <button class="btn btn-safe btn-sm" data-action="print-pdf" type="button">Print / save as PDF</button>
+          <button class="btn btn-ghost btn-sm" data-action="close-pdf" type="button">Close</button>
+        </div>
+      </div>
+
+      <div class="report-sheet">
+        <div class="report-title">
+          <div>
+            <span class="report-eyebrow">Daily safety &amp; statutory audit</span>
+            <h2>SiteGuard AI — Daily Safety Report</h2>
+            <p id="pdfSiteSubtitle">Site Alpha-04 • Greater Noida • 16 Nov 2026</p>
+          </div>
+          <div class="report-score"><b>Team Score: 94%</b><span>Nudge Rate: 100%</span></div>
+        </div>
+
+        <div class="report-stats">
+          <div><strong>142</strong><span>Active Workforce</span></div>
+          <div><strong>98.2%</strong><span>PPE Compliance</span></div>
+          <div><strong>&lt;1.4s</strong><span>Fast Lane Response</span></div>
+        </div>
+
+        <h3>Statutory RAG Alerts &amp; Interventions</h3>
+        <table class="report-table">
+          <thead><tr><th>Alert</th><th>Violation &amp; Rule Cited</th><th>Action Taken</th></tr></thead>
+          <tbody id="pdfAlertsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data -->
+  <script src="js/data/cameras.js"></script>
+  <script src="js/data/alerts.js"></script>
+  <script src="js/data/zones.js"></script>
+  <script src="js/data/workers.js"></script>
+  <script src="js/data/permits.js"></script>
+  <script src="js/data/logs.js"></script>
+  <script src="js/data/briefings.js"></script>
+  <script src="js/data/crowdReports.js"></script>
+
+  <!-- API seam -->
+  <script src="js/api.js"></script>
+
+  <!-- Reusable components -->
+  <script src="js/components/dom.js"></script>
+  <script src="js/components/toast.js"></script>
+  <script src="js/components/theme.js"></script>
+  <script src="js/components/alertCard.js"></script>
+  <script src="js/components/crowdReportCard.js"></script>
+  <script src="js/components/permitCard.js"></script>
+  <script src="js/components/metricCard.js"></script>
+  <script src="js/components/cameraCard.js"></script>
+  <script src="js/components/logRow.js"></script>
+  <script src="js/components/pdfReport.js"></script>
+  <script src="js/components/digitalTwin.js"></script>
+  <script src="js/components/cameraFeeds.js"></script>
+
+  <!-- Screens -->
+  <script src="js/screens/overview.js"></script>
+  <script src="js/screens/cameras.js"></script>
+  <script src="js/screens/alerts.js"></script>
+  <script src="js/screens/permits.js"></script>
+  <script src="js/screens/analytics.js"></script>
+
+  <!-- Controller -->
+  <script src="js/app.js"></script>
+</body>
+</html>

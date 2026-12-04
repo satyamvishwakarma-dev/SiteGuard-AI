@@ -1,0 +1,80 @@
+[
+  {
+    "id": "BOCW-1996-SEC40-PPE",
+    "code": "BOCW Act, 1996 \u2022 Section 40 / Central Rules 1998 Rule 46",
+    "title": "Mandatory Personal Protective Equipment (Helmet, Vest, Boots)",
+    "hazard_types": [
+      "ppe_violation",
+      "helmet_missing",
+      "vest_missing"
+    ],
+    "summary": "Every building worker exposed to falling objects, vehicular movement, or active construction hazards must wear an IS-approved safety helmet, high-visibility reflective vest, and steel-toe safety boots.",
+    "action": "Halt task immediately, issue missing PPE, and verify compliance before re-entry."
+  },
+  {
+    "id": "BOCW-1996-RULE42-HEIGHT",
+    "code": "BOCW Central Rules, 1998 \u2022 Rule 42 & Section 40",
+    "title": "Work at Height & Full-Body Safety Harness (> 2.0m)",
+    "hazard_types": [
+      "work_at_height",
+      "harness_missing"
+    ],
+    "summary": "Any construction work at a height exceeding 2.0 metres requires guardrails, safety nets, or a full-body safety harness anchored to an independent lifeline capable of sustaining 22 kN.",
+    "action": "Stop elevated work, attach double-lanyard harness to lifeline, and broadcast regional PA warning."
+  },
+  {
+    "id": "BOCW-1996-RULE41-MANDOWN",
+    "code": "BOCW Central Rules, 1998 \u2022 Rule 41 & Rule 226",
+    "title": "Man-Down Emergency & First-Aid Medical Response",
+    "hazard_types": [
+      "man_down",
+      "fall_detected"
+    ],
+    "summary": "A motionless or collapsed worker in an active work zone triggers immediate emergency medical response, first-aid room readiness, and ambulance dispatch.",
+    "action": "Dispatch site medic and emergency rescue team immediately; clear access route."
+  },
+  {
+    "id": "BOCW-1996-RULE35-FIRE",
+    "code": "BOCW Central Rules, 1998 \u2022 Rule 35 (Fire Protection)",
+    "title": "Fire Prevention, Pre-Fire Smoke & Hot Work Control",
+    "hazard_types": [
+      "fire_smoke",
+      "fire_risk"
+    ],
+    "summary": "All construction sites must maintain ABC dry-chemical extinguishers, clear fire exits, and a valid Hot Work Permit with a dedicated fire watch whenever welding or cutting is performed.",
+    "action": "Sound fire alarm, halt hot work, isolate fuel sources, and deploy nearest ABC extinguisher."
+  },
+  {
+    "id": "BOCW-1996-RULE47-ELECTRICAL",
+    "code": "BOCW Central Rules, 1998 \u2022 Rule 47 (Electrical Hazards)",
+    "title": "Electrical Arc, Exposed Conductors & ELCB Protection",
+    "hazard_types": [
+      "electrical_arc",
+      "electrical_hazard"
+    ],
+    "summary": "All temporary site power distribution must use insulated cables, weatherproof enclosures, proper earthing, and 30mA Earth Leakage Circuit Breakers (ELCB/RCCB).",
+    "action": "Trip nearest ELCB/isolator, barricade 5m radius, and call licensed site electrician."
+  },
+  {
+    "id": "BOCW-1996-RULE39-HEAT",
+    "code": "BOCW Central Rules, 1998 \u2022 Rule 39 & Rule 243",
+    "title": "Heat Stress, Fatigue & Drinking Water Provision",
+    "hazard_types": [
+      "fatigue_heat",
+      "heat_stress"
+    ],
+    "summary": "Employers must provide shaded rest areas, cool potable drinking water, and mandatory hydration breaks when ambient heat index exceeds 30\u00b0C or workers exhibit fatigue posture.",
+    "action": "Send hydration nudge to team supervisor and rotate affected crew to shaded rest area."
+  },
+  {
+    "id": "BOCW-1996-IS3696-EXCAVATION",
+    "code": "BOCW Rules 1998 \u2022 Rule 119 / IS 3696 (Part 2)",
+    "title": "Excavation Trench Barricading & Heavy Machinery Blind-Spot",
+    "hazard_types": [
+      "near_miss",
+      "machinery_proximity"
+    ],
+    "summary": "Pedestrians must remain outside a minimum 3.0m blind-spot exclusion zone around excavators, loaders, and crane swing arcs; deep trenches require rigid barricades and shoring.",
+    "action": "Trigger audio/haptic step-back alert, halt machinery swing, and reinforce exclusion markers."
+  }
+]
